@@ -20,7 +20,7 @@ class AuthController extends Controller
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('welcome'))->with('success', 'Welcome back!');
+            return redirect()->intended(route('shop'))->with('success', 'Welcome back!');
         }
 
         return back()->withErrors([

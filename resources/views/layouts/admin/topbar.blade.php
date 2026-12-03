@@ -9,7 +9,7 @@
             <span class="avatar"><i class="fa-solid fa-user"></i></span>
             <span class="profile-text">
                 <span class="profile-name">{{ auth()->user()->firstname }} {{ auth()->user()->lastname }}</span>
-                <span class="profile-role">{{ auth()->user()->role->name }}</span>
+                <span class="profile-role">{{ auth()->user()->role?->name }}</span>
             </span>
             <span class="profile-chev">
                 <i class="fa-solid fa-angle-down"></i>

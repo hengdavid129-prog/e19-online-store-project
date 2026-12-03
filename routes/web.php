@@ -5,11 +5,14 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterUserController;
+use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function() {
-    return view('layouts.shop');
-})->name('welcome')->middleware('auth');
+    return view('shop.index');
+})->name('shop');
+
+Route::get('/', [ShopController::class, 'index'])->name('shop');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 

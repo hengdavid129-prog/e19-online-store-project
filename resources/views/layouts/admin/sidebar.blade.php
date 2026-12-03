@@ -27,7 +27,7 @@
         </a>
     </nav>
     <div class="sb-footer">
-        <a href="{{ route('welcome') }}" class="nav-item back-shop" title="Back to Shop">
+        <a href="{{ route('shop') }}" class="nav-item back-shop" title="Back to Shop">
             <span class="icon">
                 <i class="fa-solid fa-bag-shopping"></i>
             </span>

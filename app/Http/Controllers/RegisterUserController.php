@@ -22,6 +22,6 @@ class RegisterUserController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('welcome')->with('success', 'Registration successful!');
+        return redirect()->route('shop')->with('success', 'Registration successful!');
     }
 }

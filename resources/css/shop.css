@@ -1,0 +1,29 @@
+:root {
+    --bs-body-bg: #f0f0f0;
+    --bs-body-color: #1b1d22;
+}
+
+.shop-navbar {
+    background-color: rgb(219, 228, 247);
+}
+
+.product-placeholder {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8e7e7;
+    color: #b5b5b5;
+    font-size: 3rem;
+}
+
+.card-img-top {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.product-title {
+    min-height: 3em;
+    text-wrap: nowrap;
+    overflow: ellipse;
+}

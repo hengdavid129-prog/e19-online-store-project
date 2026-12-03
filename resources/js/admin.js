@@ -62,7 +62,7 @@ function setMenu(open) {
   if (open) menuItems()[0].focus();
 }
 
-profile.addEventListener("click", () => setMenu(profileMenu.hidden));
+profileBtn.addEventListener("click", () => setMenu(profileMenu.hidden));
 
 document.addEventListener("click", (e) => {
   if (!profile.contains(e.target)) setMenu(false);
