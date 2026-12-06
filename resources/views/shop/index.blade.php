@@ -40,13 +40,15 @@
     </div>
     <div class="row">
         @forelse ($products as $product)
-            <div class="col-md-2 gy-4">
-                <x-shop.product-card
-                    :image="$product->productImages->first()?->path"
-                    :title="$product->name"
-                    :price="$product->price">
-                </x-shop.product-card>
-            </div>
+        <div class="col-md-2 gy-4">
+                    <a href="{{ route('shop.show', ['product' => $product]) }}" class="d-block text-decoration-none text-reset product-link">
+                        <x-shop.product-card
+                            :image="$product->productImages->first()?->path"
+                            :title="$product->name"
+                            :price="$product->price">
+                        </x-shop.product-card>
+                    </a>
+                </div>
         @empty
             <p class="text-center">Do not have products yet.</p>
         @endforelse
@@ -54,11 +56,11 @@
     </div>
     <div class="row">
         <div class="col-md-4 mt-5">
-            <div class="card bg-light rounded-4">
+            <div class="card rounded-4 card-bottom-page">
                 <div class="row">
                     <div class="col-md-3">
                         <div class="w-100 h-100 d-flex align-items-center justify-content-center rounded-4" style="font-size: 1.5rem;">
-                            <span class="text-primary p-2 rounded-4" style="background-color: rgb(228, 230, 255)">
+                            <span class="text-primary p-2 rounded-4" style="background-color: rgb(218, 218, 245)">
                                 <i class="fa-solid fa-truck"></i>
                             </span>
                         </div>
@@ -73,11 +75,11 @@
             </div>
         </div>
         <div class="col-md-4 mt-5">
-            <div class="card bg-light rounded-4">
+            <div class="card rounded-4 card-bottom-page">
                 <div class="row">
                     <div class="col-md-3">
                         <div class="w-100 h-100 d-flex align-items-center justify-content-center rounded-4" style="font-size: 1.5rem;">
-                            <span class="text-primary p-2 rounded-4" style="background-color: rgb(228, 230, 255)">
+                            <span class="text-primary p-2 rounded-4" style="background-color: rgb(218, 218, 245)">
                                 <i class="fa-solid fa-arrow-rotate-left"></i>
                             </span>
                         </div>
@@ -92,11 +94,11 @@
             </div>
         </div>
         <div class="col-md-4 mt-5">
-            <div class="card bg-light rounded-4">
+            <div class="card rounded-4 card-bottom-page">
                 <div class="row">
                     <div class="col-md-3">
                         <div class="w-100 h-100 d-flex align-items-center justify-content-center rounded-4" style="font-size: 1.5rem;">
-                            <span class="text-primary p-2 rounded-4" style="background-color: rgb(228, 230, 255)">
+                            <span class="text-primary p-2 rounded-4" style="background-color: rgb(218, 218, 245)">
                                 <i class="fa-solid fa-wallet"></i>
                             </span>
                         </div>

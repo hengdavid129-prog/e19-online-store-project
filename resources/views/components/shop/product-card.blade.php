@@ -14,6 +14,6 @@
     <div class="card-body">
         <h6 class="card-title product-title">{{ $title }}</h6>
         <p class="card-text product-text fw-bold">{{ money($price) }}</p>
-        <a href="#" class="btn btn-outline-primary w-100">Add to cart</a>
+        <button type="button" class="btn btn-outline-primary w-100">Add to cart</button>
     </div>
 </div>

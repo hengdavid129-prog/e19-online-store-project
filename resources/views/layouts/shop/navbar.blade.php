@@ -55,7 +55,17 @@
                     </li>
                 @endauth
                 <li class="nav-item">
-                    <a class="nav-link"><i class="fa-solid fa-cart-shopping"></i></a>
+                    @php
+                        $cartCount = auth()->user()?->cart?->cartItems()->sum('quantity') ?? 0
+                    @endphp
+                    <a class="nav-link position-relative" href="{{ route('cart.index') }}">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        @if ($cartCount > 0)
+                            <span class="position-absolute top-25 start-100 translate-middle badge rounded-pill bg-primary">
+                                {{ $cartCount }}
+                            </span>
+                        @endif
+                    </a>
                 </li>
             </ul>
             <form method="GET" action="{{ route('shop') }}" class="d-flex w-50" role="search">

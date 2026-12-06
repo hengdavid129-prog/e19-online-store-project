@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
@@ -8,18 +9,24 @@ use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function() {
-    return view('shop.index');
-})->name('shop');
-
-Route::get('/', [ShopController::class, 'index'])->name('shop');
-
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
 Route::get('/register', [RegisterUserController::class, 'create'])->name('register');
 Route::post('/register', [RegisterUserController::class, 'store'])->name('store-register');
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'store'])->name('store-login');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+
+Route::get('/', [ShopController::class, 'index'])->name('shop'); 
+
+Route::prefix('shop')->name('shop.')->group(function () {
+    Route::get('/{product}', [ShopController::class, 'show'])->name('show');
+});
+
+Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {
+    Route::get('/', [CartController::class, 'index'])->name('index');
+    Route::post('/{product}', [CartController::class, 'store'])->name('store');
+    Route::patch('/item/{cartItem}', [CartController::class, 'update'])->name('update');
+    Route::delete('item/{cartItem}', [CartController::class, 'destroy'])->name('destroy');
+});
 
 Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

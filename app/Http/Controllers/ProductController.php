@@ -60,6 +60,12 @@ class ProductController extends Controller
     }
 
     public function update(ProductRequest $request, Product $product) {
+        $existingCount = $product->productImages()->count();
+        $remainingSlots = max(0, 3 - $existingCount);
+
+        if ($remainingSlots == 0) {
+           return back()->with('error', "You can only upload {$remainingSlots} more image(s). Maximum 3 allowed."); 
+        }
         $validated = $request->validated();
         unset($validated['images']);
 

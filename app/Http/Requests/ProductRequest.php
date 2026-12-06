@@ -32,7 +32,7 @@ class ProductRequest extends FormRequest
             'price' => ['required', 'numeric', 'min:0' ,'decimal:0,2'],
             'stock' => ['required', 'integer', 'min:0'],
             'is_active' => ['required', 'boolean'],
-            'images' => ['nullable', 'array'],
+            'images' => ['nullable', 'array', 'max:3'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }

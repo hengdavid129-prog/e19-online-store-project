@@ -33,4 +33,10 @@ class ShopController extends Controller
             'categoryId' => $categoryId
         ]);
     }
+
+    public function show(Product $product) {
+        return view('shop.show', [
+           'product' => $product->load('productImages')
+        ]);
+    }
 }

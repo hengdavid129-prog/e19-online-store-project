@@ -27,3 +27,16 @@
     text-wrap: nowrap;
     overflow: ellipse;
 }
+
+.card-bottom-page {
+    background-color: #e7e7e7;
+    border: 1px solid rgb(230, 229, 229);
+}
+
+.product-link .card {
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.product-link:hover .card {
+    box-shadow: 0 0.5rem 1rem rgba(0 , 0, 0, 0.1);
+}
