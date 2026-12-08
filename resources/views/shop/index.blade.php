@@ -22,11 +22,14 @@
     <div class="row">
         <div class="col-md-12">
             <h4 id="category" class="mb-3 mt-3">Categories</h4>
-            <div class="d-flex justify-content-start align-items-center gap-2">
-                <a href="#" class="btn btn-light border border-secondary border-opacity-50 bg-white rounded-4 px-3 py-2">All</a>
-                <a href="#" class="btn btn-light border border-secondary border-opacity-50 bg-white rounded-4 px-3 py-2">Clothing</a>
-                <a href="#" class="btn btn-light border border-secondary border-opacity-50 bg-white rounded-4 px-3 py-2">Shoes</a>
-                <a href="#" class="btn btn-light border border-secondary border-opacity-50 bg-white rounded-4 px-3 py-2">Home</a>
+            <div class="d-flex justify-content-start align-items-center gap-2 flex-wrap">
+                <a href="{{ route('shop', array_filter(['search' => $search])) }}" class="btn border border-opacity-50 rounded-4 px-3 py-2 {{ filled($categoryId) ? 'btn-light border-secondary bg-white' : 'btn-primary border-primary text-white' }}">All</a>
+                @foreach ($categories as $category)
+                    @php
+                        $isActive = (string) $categoryId === (string) $category->id
+                    @endphp
+                    <a href="{{ route('shop', array_filter(['category' => $category->id, 'search' => $search])) }}" class="btn border border-opacity-50 rounded-4 px-3 py-2 {{ $isActive ? 'btn-primary border-primary text-white' : 'btn-light border-secondary bg-white' }}">{{ $category->name }}</a>
+                @endforeach
             </div>
         </div>
     </div>

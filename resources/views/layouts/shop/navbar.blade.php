@@ -69,8 +69,12 @@
                 </li>
             </ul>
             <form method="GET" action="{{ route('shop') }}" class="d-flex w-50" role="search">
-                <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search" />
-                <button type="submit" class="btn btn-outline-primary" type="submit">Search</button>
+                @if (request('category'))
+                    <input type="hidden" name="category" value="{{ request('category') }}">
+                @endif
+                <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search"
+                    value="{{ request('search') }}" />
+                <button type="submit" class="btn btn-outline-primary">Search</button>
             </form>
         </div> 
     </div>

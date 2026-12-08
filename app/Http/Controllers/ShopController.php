@@ -22,6 +22,9 @@ class ShopController extends Controller
                     ->orWhere('sku', 'like', $term);
                 });
             })
+            ->when(filled($categoryId), function ($query) use($categoryId) {
+                $query->where('category_id', '=', $categoryId);
+            })
             ->orderByDesc('created_at')
             ->paginate(10)
             ->withQueryString();
