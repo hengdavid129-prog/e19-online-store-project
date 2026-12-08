@@ -39,11 +39,11 @@
                 <form action="{{ route('cart.store', $product) }}" method="POST">
                     @csrf
                     <p>Quantity</p>
-                    <div class="border border-secondary w-25 rounded opacity-50 mb-4">
+                    <div class="border border-secondary border-opacity-50 w-25 rounded mb-4">
                         <div class="input-group w-100">
-                            <button class="btn btn-light" type="button" data-qty-step="-1">&minus;</button>
-                            <input type="number" name="quantity" class="form-control text-center bg-light" value="1" min="1" max="{{ $product->stock }}" @disabled($product->stock < 1)>
-                            <button class="btn btn-light" type="button" data-qty-step="1">&plus;</button>
+                            <button class="btn btn-light" type="button" data-qty-step="-1" @disabled($product->stock < 1)>&minus;</button>
+                            <input type="number" name="quantity" class="form-control text-center bg-light" value="{{ old('quantity', 1) }}" min="1" max="{{ $product->stock }}" @disabled($product->stock < 1)>
+                            <button class="btn btn-light" type="button" data-qty-step="1" @disabled($product->stock < 1)>&plus;</button>
                         </div>
                     </div>
                     @error('quantity')
@@ -65,21 +65,6 @@
         </div>
     </div>
 @endsection
-
-@push('script')
-    <script>
-        document.querySelectorAll('[data-qty-step]').forEach((button) => {
-            button.addEventListener('click', () => {
-                const input = button.parentElement.querySelector('input[name="quantity"]')
-                const min = Number(input.min)
-                const max = Number(input.max)
-                const next = (Number(input.value) || min) + Number(button.dataset.qtyStep)
-
-                input.value = Math.min(Math.max(next, min), max)
-            })
-        })
-    </script>
-@endpush
 
 @push('script')
     <script>

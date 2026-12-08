@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterUserController;
@@ -26,6 +27,12 @@ Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {
     Route::post('/{product}', [CartController::class, 'store'])->name('store');
     Route::patch('/item/{cartItem}', [CartController::class, 'update'])->name('update');
     Route::delete('item/{cartItem}', [CartController::class, 'destroy'])->name('destroy');
+});
+
+Route::middleware('auth')->prefix('checkout')->name('checkout.')->group(function () {
+    Route::get('/', [CheckoutController::class, 'create'])->name('create');
+    Route::post('/', [CheckoutController::class, 'store'])->name('store');
+    Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');
 });
 
 Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {

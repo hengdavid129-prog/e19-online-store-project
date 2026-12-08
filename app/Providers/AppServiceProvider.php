@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
         Gate::define('access-admin', function (User $user) {
-            return $user->role->name === 'admin';
+            return $user->role?->name === 'admin';
         });
     }
 }

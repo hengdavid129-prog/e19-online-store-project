@@ -57,7 +57,7 @@
         <div class="d-flex justify-content-end align-items-center gap-4 border-top pt-3 mb-5">
             <span class="fs-5">Subtotal</span>
             <span class="fs-4 fw-bold text-primary">{{ money($subtotal) }}</span>
-            <button class="btn btn-primary rounded-3 px-4 py-2" disabled>Checkout</button>
+            <a href="{{ route('checkout.create') }}" class="btn btn-primary rounded-3 px-4 py-2">Checkout</a>
         </div>
     @endif
 @endsection
