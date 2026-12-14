@@ -5,6 +5,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\ShopController;
@@ -20,6 +21,11 @@ Route::get('/', [ShopController::class, 'index'])->name('shop');
 
 Route::prefix('shop')->name('shop.')->group(function () {
     Route::get('/{product}', [ShopController::class, 'show'])->name('show');
+});
+
+Route::middleware('auth')->prefix('orders')->name('orders.')->group(function () {
+    Route::get('/', [OrderController::class, 'index'])->name('index');
+    Route::get('/{order}', [OrderController::class, 'show'])->name('show');
 });
 
 Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {

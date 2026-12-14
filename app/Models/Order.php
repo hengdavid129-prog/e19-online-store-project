@@ -44,4 +44,15 @@ class Order extends Model
     public function orderItems(): HasMany {
         return $this->hasMany(OrderItem::class);
     }
+
+    public function statusBadge(): string
+    {
+        return match ($this->status) {
+            'paid' => 'info',
+            'shipped' => 'primary',
+            'completed' => 'success',
+            'cancelled' => 'danger',
+            default => 'warning',
+        };
+    }
 }
