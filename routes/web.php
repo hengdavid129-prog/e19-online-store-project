@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\ShopController;
@@ -56,5 +57,11 @@ Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')
         Route::post('/', [ProductController::class, 'store'])->name('product.store');
         Route::put('/{product}', [ProductController::class, 'update'])->name('product.update');
         Route::delete('/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
+    });
+
+    Route::prefix('order')->group(function () {
+        Route::get('/', [AdminOrderController::class, 'index'])->name('order.index');
+        Route::get('/{order}', [AdminOrderController::class, 'show'])->name('order.show');
+        Route::patch('/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('order.status');
     });
 });

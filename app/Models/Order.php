@@ -55,4 +55,24 @@ class Order extends Model
             default => 'warning',
         };
     }
+
+    public const STATUSES = ['pending', 'paid', 'shipped', 'completed', 'cancelled'];
+
+    private const TRANSITIONS= [
+        'pending' => ['paid', 'cancelled'],
+        'paid' => ['shipped', 'cancelled'],
+        'shipped' => ['completed'],
+        'completed' => [],
+        'cancelled' => [],
+    ];
+
+    public function nextStatuses(): array
+    {
+        return self::TRANSITIONS[$this->status] ?? [];
+    }
+
+    public function canTransitionTo(string $status): bool
+    {
+        return in_array($status, $this->nextStatuses(), true);
+    }
 }

@@ -25,6 +25,11 @@
             <i class="fa-solid fa-box-open"></i>
             <span class="label">Product</span>
         </a>
+        <a href="{{ route('admin.order.index') }}"
+            class="nav-item {{ request()->routeIs('admin.order.*') ? 'active' : '' }}" title="Order">
+            <i class="fa-solid fa-receipt"></i>
+            <span class="label">Order</span>
+        </a>
     </nav>
     <div class="sb-footer">
         <a href="{{ route('shop') }}" class="nav-item back-shop" title="Back to Shop">
