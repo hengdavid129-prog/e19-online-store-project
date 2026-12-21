@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -48,6 +49,12 @@ Route::middleware('auth')->prefix('addresses')->name('addresses.')->group(functi
     Route::post('/', [AddressController::class, 'store'])->name('store');
     Route::put('/{address}', [AddressController::class, 'update'])->name('update');
     Route::delete('/{address}', [AddressController::class, 'destroy'])->name('destroy');
+});
+
+Route::middleware('auth')->prefix('profile')->name('profile.')->group(function () {
+    Route::get('/', [ProfileController::class, 'edit'])->name('edit');
+    Route::put('/', [ProfileController::class, 'update'])->name('update');
+    Route::put('/password', [ProfileController::class, 'updatePassword'])->name('password');
 });
 
 Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {

@@ -40,8 +40,14 @@
                                     </a>
                                 </li>
                             @endcan
-                            <li><a class="dropdown-item" href="{{ route('orders.index') }}">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('orders.index') }}">
                                     <i class="fa-solid fa-file-invoice me-2"></i>My Order
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                    <i class="fa-solid fa-user me-2"></i> My Profile
                                 </a>
                             </li>
                             <li>

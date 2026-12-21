@@ -20,7 +20,7 @@
                 <strong>{{ auth()->user()->firstname }} {{ auth()->user()->lastname }}</strong>
                 <span>{{ auth()->user()->email }}</span>
             </div>
-            <a href="#profile" class="pf-item" role="menuitem">
+            <a href="{{ route('profile.edit') }}" class="pf-item" role="menuitem">
                 <i class="fa-solid fa-user"></i>
                 My Profile
             </a>

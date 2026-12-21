@@ -19,9 +19,9 @@ class UserSeeder extends Seeder
                 'role_id' => Role::where('name', 'admin')->value('id'),
                 'firstname' => 'Heng',
                 'lastname' => 'David',
-                'email' => 'hengdavid@gmail.com',
+                'email' => env('ADMIN_EMAIL','admin@gmail.com'),
                 'phone' => '012345678',
-                'password' => '1234567890'
+                'password' => env('ADMIN_PASSWORD','1234567890')
             ],
             [
                 'role_id' => Role::where('name', 'customer')->value('id'),
