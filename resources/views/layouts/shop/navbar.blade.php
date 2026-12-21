@@ -45,10 +45,16 @@
                                 </a>
                             </li>
                             <li>
+                                <a class="dropdown-item" href="{{ route('addresses.index') }}">
+                                    <i class="fa-solid fa-location-dot me-2"></i>My Addresses
+                                </a>
+                            </li>
+                            <li>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
-                                    <button class="dropdown-item"><i
-                                            class="fa-solid fa-arrow-right-from-bracket me-2"></i>Sign out</button>
+                                    <button class="dropdown-item">
+                                        <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Sign out
+                                    </button>
                                 </form>
                             </li>
                         </ul>

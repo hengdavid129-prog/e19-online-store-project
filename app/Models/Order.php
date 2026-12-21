@@ -19,7 +19,10 @@ class Order extends Model
         'currency',
         'shipping_name',
         'shipping_phone',
-        'shipping_city',
+        'shipping_house_no',
+        'shipping_commune',
+        'shipping_district',
+        'shipping_province',
         'shipping_postal_code',
         'shipping_country',
         'placed_at',
@@ -74,5 +77,17 @@ class Order extends Model
     public function canTransitionTo(string $status): bool
     {
         return in_array($status, $this->nextStatuses(), true);
+    }
+
+    public function shippingLines(): array
+    {
+        return array_filter([
+            $this->shipping_house_no,
+            $this->shipping_commune,
+            $this->shipping_district,
+            $this->shipping_province,
+            $this->shipping_postal_code,
+            $this->shipping_country
+        ]);
     }
 }

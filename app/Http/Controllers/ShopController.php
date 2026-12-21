@@ -26,7 +26,7 @@ class ShopController extends Controller
                 $query->where('category_id', '=', $categoryId);
             })
             ->orderByDesc('created_at')
-            ->paginate(10)
+            ->paginate(18)
             ->withQueryString();
 
         return view('shop.index', [

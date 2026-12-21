@@ -58,10 +58,9 @@
                     <h5 class="card-title mb-3">Delivery to</h5>
                     <p class="mb-1">{{ $order->shipping_name }}</p>
                     <p class="mb-1">{{ $order->shipping_phone }}</p>
-                    <p class="mb-1">
-                        {{ $order->shipping_city }}@if ($order->shipping_postal_code), {{ $order->shipping_postal_code }}  @endif
-                    </p>
-                    <p class="mb-0">{{ $order->shipping_country }}</p>
+                    @foreach ($order->shippingLines() as $line)
+                        <p class="mb-1">{{ $line }}</p>
+                    @endforeach
                     @if ($order->notes)
                         <hr>
                         <p class="text-secondary mb-0">{{ $order->notes }}</p>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AddressController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
@@ -40,6 +41,13 @@ Route::middleware('auth')->prefix('checkout')->name('checkout.')->group(function
     Route::get('/', [CheckoutController::class, 'create'])->name('create');
     Route::post('/', [CheckoutController::class, 'store'])->name('store');
     Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');
+});
+
+Route::middleware('auth')->prefix('addresses')->name('addresses.')->group(function () {
+    Route::get('/', [AddressController::class, 'index'])->name('index');
+    Route::post('/', [AddressController::class, 'store'])->name('store');
+    Route::put('/{address}', [AddressController::class, 'update'])->name('update');
+    Route::delete('/{address}', [AddressController::class, 'destroy'])->name('destroy');
 });
 
 Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {

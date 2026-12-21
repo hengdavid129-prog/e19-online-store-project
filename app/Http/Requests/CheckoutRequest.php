@@ -25,7 +25,10 @@ class CheckoutRequest extends FormRequest
         return [
             'shipping_name' => ['required', 'string', 'max:255'],
             'shipping_phone' => ['required', 'string', 'max:30'],
-            'shipping_city' => ['required', 'string', 'max:255'],
+            'shipping_house_no' => ['required', 'string', 'max:255'],
+            'shipping_commune' => ['required', 'string', 'max:255'],
+            'shipping_district' => ['required', 'string', 'max:255'],
+            'shipping_province' => ['required', 'string', 'max:255'],
             'shipping_postal_code' => ['nullable', 'string', 'max:20'],
             'shipping_country' => ['required', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],

@@ -25,7 +25,8 @@
 .product-title {
     min-height: 3em;
     text-wrap: nowrap;
-    overflow: ellipse;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .card-bottom-page {

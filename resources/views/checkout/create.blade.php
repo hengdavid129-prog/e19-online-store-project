@@ -23,6 +23,67 @@
                             @enderror
                         </div>
 
+                        @if ($addresses->isNotEmpty())
+                            <div class="mb-3">
+                                <label for="saved_address" class="form-label">Use a saved address</label>
+                                <select id="saved_address" class="form-select">
+                                    <option value="">Enter a new address</option>
+                                    @foreach ($addresses as $address)
+                                        <option value="{{ $address->id }}"
+                                            data-name="{{ $address->name }}"
+                                            data-phone="{{ $address->phone }}"
+                                            data-house_no="{{$address->house_no}}"
+                                            data-commune="{{ $address->commune }}"
+                                            data-district="{{ $address->district }}"
+                                            data-province="{{ $address->province }}"
+                                            data-country="{{ $address->country }}"
+                                            @selected($address->is_default)>
+                                            {{ $address->address_type ?? 'Address' }} - {{ implode(', ', $address->lines()) }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_house_no" class="form-label">House no / Street</label>
+                                <input type="text" id="shipping_house_no" name="shipping_house_no"
+                                    class="form-control @error('shipping_house_no') is-invalid @enderror"
+                                    value="{{ old('shipping_house_no') }}">
+                                @error('shipping_house_no')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_commune" class="form-label">Commune / Sangkat</label>
+                                <input type="text" id="shipping_commune" name="shipping_commune"
+                                    class="form-control @error('shipping_commune') is-invalid @enderror"
+                                    value="{{ old('shipping_commune') }}">
+                                @error('shipping_commune')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_district" class="form-label">District / Khan</label>
+                                <input type="text" id="shipping_district" name="shipping_district"
+                                    class="form-control @error('shipping_district') is-invalid @enderror"
+                                    value="{{ old('shipping_district') }}">
+                                @error('shipping_district')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_province" class="form-label">Province / City</label>
+                                <input type="text" id="shipping_province" name="shipping_province"
+                                    class="form-control @error('shipping_province') is-invalid  @enderror"
+                                    value="{{ old('shipping_province') }}">
+                                @error('shipping_province')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
                         <div class="mb-3">
                             <label for="shipping_phone" class="form-label">Phone</label>
                             <input type="text" id="shipping_phone" name="shipping_phone"
@@ -33,16 +94,7 @@
                             @enderror
                         </div>
                         <div class="row">
-                            <div class="col-md-7 mb-3">
-                                <label for="shipping_city" class="form-label">City</label>
-                                <input type="text" id="shipping_city" name="shipping_city"
-                                    class="form-control @error('shipping_city') is-invalid @enderror"
-                                    value="{{ old('shipping_city', 'Phnom Penh') }}">
-                                @error('shipping_city')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-md-5 mb-3">
+                            <div class="col-md-12 mb-3">
                                 <label for="shipping_postal_code" class="form-label">
                                     Postal code <span class="text-secondary">(Optional)</span>
                                 </label>
@@ -126,3 +178,32 @@
         </div>
     </form>
 @endsection
+
+@push('script')
+    <script type="module">
+        const picker = document.getElementById('saved_address');
+
+        if (picker) {
+            const fill = () => {
+                const chosen = picker.selectedOptions[0];
+
+                if (! chosen.value) {
+                    return;
+                }
+
+                for (const [key, value] of Object.entries(chosen.dataset)) {
+                    const field = document.getElementById(`shipping_${key}`);
+                    if (field) field.value = value;
+                }
+            };
+
+            picker.addEventListener('change', fill);
+
+            // Prefill from the default address on first load, but never clobber
+            // values the user is correcting after a validation failure
+            @if (! $errors->any())
+                fill();
+            @endif
+        }
+    </script>
+@endpush

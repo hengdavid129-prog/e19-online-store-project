@@ -29,6 +29,7 @@ class CheckoutController extends Controller
 
         return view('checkout.create', [
             'items' => $cart->cartItems,
+            'addresses' => auth()->user()->addresses()->orderByDesc('is_default')->get(),
             'subtotal' => $subtotal,
             'shippingFee' => self::SHIPPING_FEE,
             'total' => $subtotal + self::SHIPPING_FEE
@@ -96,7 +97,10 @@ class CheckoutController extends Controller
                     'currency' => 'USD',
                     'shipping_name' => $validated['shipping_name'],
                     'shipping_phone' => $validated['shipping_phone'],
-                    'shipping_city' => $validated['shipping_city'],
+                    'shipping_house_no' => $validated['shipping_house_no'],
+                    'shipping_commune' => $validated['shipping_commune'],
+                    'shipping_district' => $validated['shipping_district'],
+                    'shipping_province' => $validated['shipping_province'],
                     'shipping_postal_code' => $validated['shipping_postal_code'] ?? null,
                     'shipping_country' => $validated['shipping_country'],
                     'placed_at' => now(),
