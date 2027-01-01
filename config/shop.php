@@ -11,5 +11,5 @@ return [
     |
     */
 
-    'shipping_fee' => (float) env('SHOP_SHIPPING_FEE', 1.50)
+    'shipping_fee' => (float) env('SHOP_SHIPPING_FEE', 1.50),
 ];

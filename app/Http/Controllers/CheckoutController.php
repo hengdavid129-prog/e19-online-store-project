@@ -22,13 +22,14 @@ class CheckoutController extends Controller
         }
 
         $subtotal = $this->subtotal($cart->cartItems);
+        $shippingFee = config('shop.shipping_fee');
 
         return view('checkout.create', [
             'items' => $cart->cartItems,
             'addresses' => auth()->user()->addresses()->orderByDesc('is_default')->get(),
             'subtotal' => $subtotal,
-            'shippingFee' => config('shop.shipping_fee'),
-            'total' => $subtotal + config('shop.shipping_fee')
+            'shippingFee' => $shippingFee,
+            'total' => $subtotal + $shippingFee
         ]);
     }
 

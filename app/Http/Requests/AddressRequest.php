@@ -9,10 +9,16 @@ class AddressRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
+     *
+     * This runs before the rules below, so another user's address is turned
+     * away with a 403 rather than a 422 that confirms the row exists. A null
+     * route parameter means the store route, which has nothing to own yet.
      */
     public function authorize(): bool
     {
-        return true;
+        $address = $this->route('address');
+
+        return $address === null || $this->user()->can('update', $address);
     }
 
     /**

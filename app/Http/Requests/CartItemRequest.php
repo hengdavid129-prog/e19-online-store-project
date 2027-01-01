@@ -9,10 +9,16 @@ class CartItemRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
+     *
+     * This runs before the rules below, so another user's cart item is turned
+     * away with a 403 rather than a 422 that confirms the row exists. A null
+     * route parameter means the store route, which binds a product instead.
      */
     public function authorize(): bool
     {
-        return true;
+        $cartItem = $this->route('cartItem');
+
+        return $cartItem === null || $this->user()->can('update', $cartItem);
     }
 
     /**
