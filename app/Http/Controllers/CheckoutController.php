@@ -9,15 +9,11 @@ use App\Models\Order;
 use App\Models\Product;
 use Exception;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
-    /**
-     * Flat delivery fee, in dollars. Move this to config or a shipping
-     * table once rates vary by destination.
-     */
-    private const SHIPPING_FEE = 1.50;
     public function create() {
         $cart = Cart::with('cartItems.product')->firstOrCreate(['user_id' => auth()->id()]);
 
@@ -31,8 +27,8 @@ class CheckoutController extends Controller
             'items' => $cart->cartItems,
             'addresses' => auth()->user()->addresses()->orderByDesc('is_default')->get(),
             'subtotal' => $subtotal,
-            'shippingFee' => self::SHIPPING_FEE,
-            'total' => $subtotal + self::SHIPPING_FEE
+            'shippingFee' => config('shop.shipping_fee'),
+            'total' => $subtotal + config('shop.shipping_fee')
         ]);
     }
 
@@ -84,7 +80,7 @@ class CheckoutController extends Controller
                     $product->decrement('stock', $item->quantity);
                 }
 
-                $shoppingCents = $this->toCents(self::SHIPPING_FEE);
+                $shoppingCents = $this->toCents(config('shop.shipping_fee'));
 
                 $order = Order::create([
                     'user_id' => auth()->id(),
@@ -124,7 +120,7 @@ class CheckoutController extends Controller
     }
 
     public function success(Order $order) {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('view', $order);
 
         return view('checkout.success', [
             'order' => $order->load('orderItems'),

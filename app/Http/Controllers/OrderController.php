@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use Illuminate\Support\Facades\Gate;
 
 class OrderController extends Controller
 {
@@ -17,7 +18,7 @@ class OrderController extends Controller
     }
 
     public function show(Order $order) {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('view', $order);
 
         return view('orders.show', [
             'order' => $order->load('orderItems'),

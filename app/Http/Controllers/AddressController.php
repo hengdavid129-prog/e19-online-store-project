@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddressRequest;
 use App\Models\Address;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Exception;
+use Illuminate\Support\Facades\Gate;
 
 class AddressController extends Controller
 {
@@ -32,7 +33,7 @@ class AddressController extends Controller
     }
 
     public function update(AddressRequest $request, Address $address) {
-        abort_unless($address->user_id === auth()->id(), 403);
+        Gate::authorize('update', $address);
 
         $validated = $request->validated();
         $validated['is_default'] = $request->boolean('is_default');
@@ -50,7 +51,7 @@ class AddressController extends Controller
     }
 
     public function destroy(Address $address) {
-        abort_unless($address->user_id === auth()->id(), 403);
+        Gate::authorize('delete', $address);
 
         try {
             $address->delete();

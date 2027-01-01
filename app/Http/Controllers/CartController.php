@@ -7,6 +7,7 @@ use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
 use Exception;
+use Illuminate\Support\Facades\Gate;
 
 class CartController extends Controller
 {
@@ -50,7 +51,7 @@ class CartController extends Controller
     }
 
     public function update(CartItemRequest $request, CartItem $cartItem) {
-        abort_unless($cartItem->cart->user_id === auth()->id(), 403);
+        Gate::authorize('update', $cartItem);
 
         $quantity = (int) $request->validated()['quantity'];
 
@@ -68,7 +69,7 @@ class CartController extends Controller
     }
 
     public function destroy(CartItem $cartItem) {
-        abort_unless($cartItem->cart->user_id === auth()->id(), 403);
+        Gate::authorize('delete', $cartItem);
         try {
             $cartItem->delete();
         } catch(Exception $e) {
