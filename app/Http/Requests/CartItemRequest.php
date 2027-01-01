@@ -10,9 +10,10 @@ class CartItemRequest extends FormRequest
     /**
      * Determine if the user is authorized to make this request.
      *
-     * This runs before the rules below, so another user's cart item is turned
-     * away with a 403 rather than a 422 that confirms the row exists. A null
-     * route parameter means the store route, which binds a product instead.
+     * This runs before the rules below, so another user's cart item is refused
+     * with a 403. Validating first would answer with a redirect carrying the
+     * rule failures instead, describing the form to someone who cannot use it.
+     * A null route parameter means the store route, which binds a product.
      */
     public function authorize(): bool
     {
